@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora de Ganho por Hora</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:20px;
+    }
+
+    .container{
+      background:#1e293b;
+      width:100%;
+      max-width:420px;
+      padding:25px;
+      border-radius:20px;
+      box-shadow:0 0 25px rgba(0,0,0,0.4);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:25px;
+      font-size:28px;
+    }
+
+    .input-group{
+      margin-bottom:18px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:bold;
+    }
+
+    input{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      font-size:16px;
+      outline:none;
+      background:#334155;
+      color:white;
+    }
+
+    button{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:12px;
+      background:#22c55e;
+      color:white;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    button:hover{
+      background:#16a34a;
+    }
+
+    .resultado{
+      margin-top:25px;
+      background:#0f172a;
+      padding:20px;
+      border-radius:15px;
+      text-align:center;
+    }
+
+    .valor{
+      font-size:34px;
+      font-weight:bold;
+      color:#22c55e;
+      margin-top:10px;
+    }
+
+    .tempo{
+      margin-top:10px;
+      color:#cbd5e1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>💸 Ganho por Hora</h1>
+
+    <div class="input-group">
+      <label>Horário que começou</label>
+      <input type="time" id="inicio">
+    </div>
+
+    <div class="input-group">
+      <label>Horário atual</label>
+      <input type="time" id="agora">
+    </div>
+
+    <div class="input-group">
+      <label>Valor ganho (R$)</label>
+      <input type="number" id="valor" placeholder="Ex: 143">
+    </div>
+
+    <button onclick="calcular()">
+      Calcular
+    </button>
+
+    <div class="resultado" id="resultado" style="display:none;">
+      <h2>Seu ganho por hora é:</h2>
+      <div class="valor" id="ganhoHora"></div>
+
+      <div class="tempo" id="tempoTrabalhado"></div>
+    </div>
+  </div>
+
+  <script>
+    function calcular() {
+
+      const inicio = document.getElementById('inicio').value;
+      const agora = document.getElementById('agora').value;
+      const valor = parseFloat(document.getElementById('valor').value);
+
+      if(!inicio || !agora || !valor){
+        alert('Preencha todos os campos.');
+        return;
+      }
+
+      const [h1, m1] = inicio.split(':').map(Number);
+      const [h2, m2] = agora.split(':').map(Number);
+
+      const inicioMin = h1 * 60 + m1;
+      const agoraMin = h2 * 60 + m2;
+
+      let diferenca = agoraMin - inicioMin;
+
+      if(diferenca <= 0){
+        alert('O horário atual precisa ser maior que o inicial.');
+        return;
+      }
+
+      const horas = diferenca / 60;
+
+      const ganhoHora = valor / horas;
+
+      const horasInteiras = Math.floor(diferenca / 60);
+      const minutos = diferenca % 60;
+
+      document.getElementById('resultado').style.display = 'block';
+
+      document.getElementById('ganhoHora').innerHTML =
+        `R$ ${ganhoHora.toFixed(2)}/h`;
+
+      document.getElementById('tempoTrabalhado').innerHTML =
+        `Tempo trabalhado: ${horasInteiras}h ${minutos}min`;
+    }
+  </script>
+
+</body>
+</html>
